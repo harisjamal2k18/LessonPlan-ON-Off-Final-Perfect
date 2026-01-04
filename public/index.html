@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  // Redirect only when user opens the site root (/) — not when they open /index.html directly
+  if (location.pathname === "/" || location.pathname === "") {
+    window.location.replace("view.html");
+  }
+</script>
+<script>
+  // Password protection for teacher page
+  if (location.pathname.endsWith("index.html") && !location.search.includes('auth=true')) {
+    // Create password modal instead of using prompt
+    document.addEventListener('DOMContentLoaded', function() {
+      // Create modal elements
+      const modalOverlay = document.createElement('div');
+      modalOverlay.style.position = 'fixed';
+      modalOverlay.style.top = '0';
+      modalOverlay.style.left = '0';
+      modalOverlay.style.width = '100%';
+      modalOverlay.style.height = '100%';
+      modalOverlay.style.backgroundColor = 'rgba(0,0,0,0.5)';
+      modalOverlay.style.zIndex = '1000';
+      modalOverlay.style.display = 'flex';
+      modalOverlay.style.alignItems = 'center';
+      modalOverlay.style.justifyContent = 'center';
+      
+      const modalContent = document.createElement('div');
+      modalContent.style.backgroundColor = 'white';
+      modalContent.style.padding = '20px';
+      modalContent.style.borderRadius = '5px';
+      modalContent.style.boxShadow = '0 2px 10px rgba(0,0,0,0.2)';
+      modalContent.style.width = '300px';
+      modalContent.style.textAlign = 'center';
+      
+      const heading = document.createElement('h3');
+      heading.textContent = 'Teacher Login';
+      heading.style.marginTop = '0';
+      
+      const passwordInput = document.createElement('input');
+      passwordInput.type = 'password';
+      passwordInput.placeholder = 'Enter teacher password';
+      passwordInput.style.width = '100%';
+      passwordInput.style.padding = '8px';
+      passwordInput.style.marginTop = '15px';
+      passwordInput.style.marginBottom = '15px';
+      passwordInput.style.boxSizing = 'border-box';
+      
+      const submitButton = document.createElement('button');
+      submitButton.textContent = 'Login';
+      submitButton.style.padding = '8px 15px';
+      submitButton.style.backgroundColor = '#007bff';
+      submitButton.style.color = 'white';
+      submitButton.style.border = 'none';
+      submitButton.style.borderRadius = '3px';
+      submitButton.style.cursor = 'pointer';
+      
+      // Add elements to DOM
+      modalContent.appendChild(heading);
+      modalContent.appendChild(passwordInput);
+      modalContent.appendChild(submitButton);
+      modalOverlay.appendChild(modalContent);
+      document.body.appendChild(modalOverlay);
+      
+      // Focus on password input
+      passwordInput.focus();
+      
+      // Handle password submission
+      function checkPassword() {
+        if (passwordInput.value === "abc123") {
+          document.body.removeChild(modalOverlay);
+        } else {
+          alert("Incorrect password!");
+          window.location.replace("view.html");
+        }
+      }
+      
+      submitButton.addEventListener('click', checkPassword);
+      passwordInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          checkPassword();
+        }
+      });
+    });
+  }
+</script>
+
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson Plan App</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#007bff" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <img src="logo.png" alt="Logo" class="logo" />
+      <h1>Lesson Planning for Computer Subject By Sir Haris</h1>
+      <div class="status-indicator" id="statusIndicator">
+        <span id="connectionStatus">🟡 Initializing...</span>
+        <span id="syncStatus" class="sync-status">Loading...</span>
+      </div>
+    </div>
+
+    <!-- Lesson Input Form -->
+<div class="form">
+  <div class="row">
+    <input type="date" id="date" />
+    <input type="text" id="day" placeholder="Day" readonly />
+    <input type="text" id="class" placeholder="Class" />
+    <input type="text" id="homework" placeholder="Homework" />
+    <button id="searchBtn">Search</button>
+  </div>
+  <div class="row">
+    <input type="text" id="description" placeholder="Description" class="description-input" />
+    <button id="addBtn">Add Lesson</button>
+  </div>
+</div>
+
+    <!-- Week Info & Navigation -->
+    <div class="week-header">
+      <button id="prevWeekBtn">← Previous Week</button>
+      <h3 id="currentWeekLabel">Current Week:</h3>
+      
+      <div class="week-navigation">
+        <span id="weekRange"></span>
+        <button id="nextWeekBtn">Next Week →</button>
+        <button id="viewPageBtn" onclick="window.location.href='view.html'">Principal View</button>
+      </div>
+      
+    </div>
+    <!-- Lesson Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Date</th>
+          <th>Day</th>
+          <th>Class</th>
+          <th>Description</th>
+          <th>Homework</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="lessonTable"></tbody>
+    </table>
+  </div>
+
+  <script>
+    // Aggressive cache clearing for development
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(function(registrations) {
+        for(let registration of registrations) {
+          registration.unregister();
+        }
+      });
+    }
+    // Clear all caches
+    if ('caches' in window) {
+      caches.keys().then(function(names) {
+        for (let name of names) {
+          caches.delete(name);
+        }
+      });
+    }
+  </script>
+  <script src="db.js"></script>
+  <script src="sync.js"></script>
+  <script type="module" src="app.js?v=1.2&t=1737105000"></script>
+</body>
+</html>

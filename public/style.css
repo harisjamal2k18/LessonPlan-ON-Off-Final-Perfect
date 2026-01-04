@@ -1,0 +1,297 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.logo {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+h1 {
+  margin: 0;
+  text-align: center;
+  flex: 1;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.form .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+/* Make form controls flex to wrap nicely on all widths */
+.form .row input,
+.form .row button {
+  flex: 1 1 160px;
+}
+
+.description-input {
+  flex: 2 1 360px;
+  padding: 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  height: 45px; /* taller than normal input */
+  box-sizing: border-box;
+}
+
+#addBtn, #searchBtn {
+  height: 45px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+#searchBtn {
+  background: #28a745;
+  color: white;
+}
+
+#searchBtn:hover {
+  background: #218838;
+}
+
+input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 10px;
+}
+
+/* Column widths for better layout */
+th:nth-child(1), td:nth-child(1) { width: 5%; }  /* S.No */
+th:nth-child(2), td:nth-child(2) { width: 15%; } /* Date - increased width */
+th:nth-child(3), td:nth-child(3) { width: 4%; } /* Day */
+th:nth-child(4), td:nth-child(4) { width: 7%; } /* Class */
+th:nth-child(5), td:nth-child(5) { width: 34%; } /* Description - increased width */
+th:nth-child(6), td:nth-child(6) { width: 10%; } /* Homework - reduced to compensate */
+th:nth-child(7), td:nth-child(7) { width: 23%; } /* Actions */
+
+th {
+  background: #007bff;
+  color: white;
+}
+
+.week-navigation {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.week-navigation button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.week-navigation button:hover {
+  background: #0056b3;
+}
+
+button.edit {
+  background-color: #28a745;
+  color: white;
+  margin-right: 5px;
+}
+
+button.delete {
+  background-color: #dc3545;
+  color: white;
+}
+
+/* View-only button styles */
+.btn-viewed {
+  background-color: #6c757d; /* gray */
+  color: #fff;
+}
+
+.btn-deviewed {
+  background-color: #28a745; /* green */
+  color: #fff;
+}
+.week-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #333;
+  flex-wrap: wrap;
+}
+
+.week-header h3 {
+  margin: 0;
+  flex: 1;
+  text-align: center;
+}
+
+/* Status Indicator Styles */
+.status-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+
+#connectionStatus {
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: rgba(40, 167, 69, 0.1);
+  color: #28a745;
+}
+
+#connectionStatus.offline {
+  background: rgba(220, 53, 69, 0.1);
+  color: #dc3545;
+}
+
+#connectionStatus.initializing {
+  background: rgba(255, 193, 7, 0.1);
+  color: #ffc107;
+}
+
+.sync-status {
+  font-size: 0.8rem;
+  color: #6c757d;
+  font-style: italic;
+}
+
+.sync-status.pending {
+  color: #ffc107;
+  font-weight: bold;
+}
+
+.sync-status.syncing {
+  color: #007bff;
+  font-weight: bold;
+}
+
+/* Day Header Styles for View Page */
+.day-header td {
+  background-color: #e9ecef !important;
+  font-weight: bold;
+  text-align: center;
+  padding: 12px !important;
+  border: 2px solid #dee2e6;
+  color: #495057;
+}
+
+/* PWA Styles */
+@media (display-mode: standalone) {
+  body {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+  
+/* Mobile responsiveness using flex layout */
+@media (max-width: 768px) {
+  .container {
+    padding: 12px;
+  }
+  .header-section {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .logo {
+    height: 40px;
+  }
+  h1 {
+    font-size: 1.4rem;
+    white-space: normal;
+    text-align: center;
+  }
+  .form .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .form .row input,
+  .form .row button,
+  #addBtn,
+  #searchBtn,
+  .description-input {
+    width: 100%;
+  }
+  .week-header {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .week-header h3 {
+    text-align: center;
+  }
+  .week-navigation {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  th, td {
+    padding: 8px;
+  }
+  .status-indicator {
+    font-size: 0.85rem;
+  }
+}

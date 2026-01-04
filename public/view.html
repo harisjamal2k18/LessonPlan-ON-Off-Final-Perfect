@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson Plan - View Only</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+  <div class="container">
+    <div class="header-section">
+      <img src="logo.png" alt="Logo" class="logo" />
+      <h1>Lesson Plan - Principal View</h1>
+    </div>
+
+    <div class="week-header">
+      <button id="prevWeekBtn">← Previous Week</button>
+      <h3 id="currentWeekLabel"></h3>
+      
+      <div class="week-navigation">
+        <!-- <span id="weekRange"></span> -->
+        <button id="nextWeekBtn">Next Week →</button>
+        <button id="teacherPageBtn">Teacher Page</button>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Date</th>
+          <th>Day</th>
+          <th>Class</th>
+          <th>Description</th>
+          <th>Homework</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="viewTable"></tbody>
+    </table>
+  </div>
+
+  <script type="module" src="view.js?v=1.2&t=1737102000"></script>
+  <script>
+    // Add password check for Teacher Page button
+    document.addEventListener('DOMContentLoaded', function() {
+      const teacherPageBtn = document.getElementById('teacherPageBtn');
+      teacherPageBtn.addEventListener('click', function() {
+        // Create password modal
+        const modalOverlay = document.createElement('div');
+        modalOverlay.style.position = 'fixed';
+        modalOverlay.style.top = '0';
+        modalOverlay.style.left = '0';
+        modalOverlay.style.width = '100%';
+        modalOverlay.style.height = '100%';
+        modalOverlay.style.backgroundColor = 'rgba(0,0,0,0.5)';
+        modalOverlay.style.zIndex = '1000';
+        modalOverlay.style.display = 'flex';
+        modalOverlay.style.alignItems = 'center';
+        modalOverlay.style.justifyContent = 'center';
+        
+        const modalContent = document.createElement('div');
+        modalContent.style.backgroundColor = 'white';
+        modalContent.style.padding = '20px';
+        modalContent.style.borderRadius = '5px';
+        modalContent.style.boxShadow = '0 2px 10px rgba(0,0,0,0.2)';
+        modalContent.style.width = '300px';
+        modalContent.style.textAlign = 'center';
+        
+        const heading = document.createElement('h3');
+        heading.textContent = 'Teacher Login';
+        heading.style.marginTop = '0';
+        
+        const passwordInput = document.createElement('input');
+        passwordInput.type = 'password';
+        passwordInput.placeholder = 'Enter teacher password';
+        passwordInput.style.width = '100%';
+        passwordInput.style.padding = '8px';
+        passwordInput.style.marginTop = '15px';
+        passwordInput.style.marginBottom = '15px';
+        passwordInput.style.boxSizing = 'border-box';
+        
+        const submitButton = document.createElement('button');
+        submitButton.textContent = 'Login';
+        submitButton.style.padding = '8px 15px';
+        submitButton.style.backgroundColor = '#007bff';
+        submitButton.style.color = 'white';
+        submitButton.style.border = 'none';
+        submitButton.style.borderRadius = '3px';
+        submitButton.style.cursor = 'pointer';
+        
+        const cancelButton = document.createElement('button');
+        cancelButton.textContent = 'Cancel';
+        cancelButton.style.padding = '8px 15px';
+        cancelButton.style.backgroundColor = '#6c757d';
+        cancelButton.style.color = 'white';
+        cancelButton.style.border = 'none';
+        cancelButton.style.borderRadius = '3px';
+        cancelButton.style.cursor = 'pointer';
+        cancelButton.style.marginLeft = '10px';
+        
+        // Add elements to DOM
+        modalContent.appendChild(heading);
+        modalContent.appendChild(passwordInput);
+        const buttonContainer = document.createElement('div');
+        buttonContainer.appendChild(submitButton);
+        buttonContainer.appendChild(cancelButton);
+        modalContent.appendChild(buttonContainer);
+        modalOverlay.appendChild(modalContent);
+        document.body.appendChild(modalOverlay);
+        
+        // Focus on password input
+        passwordInput.focus();
+        
+        // Handle password submission
+        function checkPassword() {
+          if (passwordInput.value === "abc123") {
+            document.body.removeChild(modalOverlay);
+            window.location.href = 'index.html?auth=true';
+          } else {
+            alert("Incorrect password!");
+            document.body.removeChild(modalOverlay);
+          }
+        }
+        
+        // Close modal
+        function closeModal() {
+          document.body.removeChild(modalOverlay);
+        }
+        
+        submitButton.addEventListener('click', checkPassword);
+        cancelButton.addEventListener('click', closeModal);
+        passwordInput.addEventListener('keypress', function(e) {
+          if (e.key === 'Enter') {
+            checkPassword();
+          }
+        });
+      });
+    });
+
+    if ('serviceWorker' in navigator) {
+      // Clear old cache and register new service worker
+      navigator.serviceWorker.getRegistrations().then(function(registrations) {
+        for(let registration of registrations) {
+          registration.unregister();
+        }
+      }).then(() => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
+
+

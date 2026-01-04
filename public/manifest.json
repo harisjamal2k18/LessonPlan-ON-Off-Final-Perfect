@@ -1,0 +1,17 @@
+{
+  "name": "Lesson Plan App",
+  "short_name": "LessonPlan",
+  "description": "Lesson Planning for Computer Subject By Sir Haris",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#007bff",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ]
+}
